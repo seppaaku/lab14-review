@@ -1,0 +1,6 @@
+rows reported written by writer: 30
+rows present on new primary:     30
+RPO (written but missing):       0 
+writer failures:
+5
+12:45:59 connected to db-replica

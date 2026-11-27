@@ -1,0 +1,2 @@
+EXPECTED: RTO ~5 s (3 checks x 1 s + promote), RPO 0-1 rows (async replica, but same host)
+17:42:37.391 docker compose kill db-primary

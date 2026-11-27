@@ -1,0 +1,38 @@
+12:45:27 write FAILED: OperationalError: connection failed: connection to server at "172.20.0.2", port 5432 failed: Conne
+12:45:28 connected to db-primary
+12:45:28 wrote id=1
+12:45:29 wrote id=2
+12:45:30 wrote id=3
+12:45:31 wrote id=4
+12:45:32 wrote id=5
+12:45:33 wrote id=6
+12:45:34 wrote id=7
+12:45:35 wrote id=8
+12:45:36 wrote id=9
+12:45:37 wrote id=10
+12:45:38 wrote id=11
+12:45:39 wrote id=12
+12:45:40 wrote id=13
+12:45:41 wrote id=14
+12:45:42 wrote id=15
+12:45:43 wrote id=16
+12:45:44 wrote id=17
+12:45:45 wrote id=18
+12:45:46 wrote id=19
+12:45:47 wrote id=20
+12:45:48 wrote id=21
+12:45:49 wrote id=22
+12:45:50 wrote id=23
+12:45:51 wrote id=24
+12:45:52 wrote id=25
+12:45:53 wrote id=26
+12:45:54 write FAILED: OperationalError: consuming input failed: server closed the connection unexpectedly
+	This probably
+12:45:55 write FAILED: OperationalError: [Errno -2] Name or service not known
+12:45:56 write FAILED: OperationalError: [Errno -2] Name or service not known
+12:45:58 write FAILED: OperationalError: [Errno -2] Name or service not known
+12:45:59 connected to db-replica
+12:45:59 wrote id=35
+12:46:00 wrote id=36
+12:46:01 wrote id=37
+12:46:02 wrote id=38

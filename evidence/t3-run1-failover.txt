@@ -1,0 +1,8 @@
+17:42:32.392 watching db-primary
+17:42:38.242 primary check failed (1/3)
+17:42:39.378 primary check failed (2/3)
+17:42:40.502 primary check failed (3/3)
+17:42:40.581 fenced: db-primary stopped
+17:42:40.815 promoted db-replica (pg_is_in_recovery=f)
+17:42:40.942 repointed config/db_host -> db-replica
+17:42:40.961 first db=ok through the load balancer

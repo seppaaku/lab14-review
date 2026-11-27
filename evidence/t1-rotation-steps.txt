@@ -1,0 +1,10 @@
+17:37:38.011 ALTER ROLE app
+17:37:41.131 write new value into secrets/app_db_password.txt
+17:37:46.140 kill writer's DB session (simulates a reconnect)
+writer-1  | 12:37:48 write FAILED: OperationalError: connection failed: connection to server at "172.20.0.2", port 5432 failed: FATAL
+writer-1  | 12:37:49 write FAILED: OperationalError: connection failed: connection to server at "172.20.0.2", port 5432 failed: FATAL
+writer-1  | 12:37:50 write FAILED: OperationalError: connection failed: connection to server at "172.20.0.2", port 5432 failed: FATAL
+writer-1  | 12:37:51 write FAILED: OperationalError: connection failed: connection to server at "172.20.0.2", port 5432 failed: FATAL
+17:37:52.361 docker compose restart writer
+writer-1  | 12:38:03 wrote id=88
+writer-1  | 12:38:04 wrote id=89

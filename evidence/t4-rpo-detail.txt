@@ -1,0 +1,16 @@
+rows in app_broken (written between DELETE and swap): 3  ids: 650,651,652
+id collision: after the restore the sequence restarted at 600, so new rows reuse ids of lost rows:
+600|2026-11-27 13:01:41.144896+00
+601|2026-11-27 13:01:42.15097+00
+602|2026-11-27 13:01:43.15705+00
+writer around the DELETE (13:01:36.8) and the swap (13:01:40.4):
+13:01:35 wrote id=648
+13:01:36 wrote id=649
+13:01:37 wrote id=650
+13:01:38 wrote id=651
+13:01:39 wrote id=652
+13:01:40 write FAILED: OperationalError: consuming input failed: terminating connection due to administrator command
+13:01:41 connected to db-primary
+13:01:41 wrote id=600
+13:01:42 wrote id=601
+13:01:43 wrote id=602

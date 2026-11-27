@@ -1,0 +1,86 @@
+# lab14ha — a Docker Compose "region": one LB, web zones, PostgreSQL primary + streaming replica.
+name: lab14ha
+
+x-web: &web
+  build: ./app
+  image: lab14ha-web
+  restart: unless-stopped
+  volumes:
+    - ./config:/config:ro
+  secrets: [app_db_password]
+  depends_on: [db-primary]
+
+services:
+  lb:
+    image: haproxy:3.0-alpine
+    ports: ["8081:8080"]
+    volumes: ["./haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro"]
+    depends_on: [web-a, web-b, web-c]
+    restart: unless-stopped
+
+  web-a:
+    <<: *web
+    environment: { ZONE: a }
+  web-b:
+    <<: *web
+    environment: { ZONE: b }
+  web-c:                       # Task 2: third zone, so losing any one zone leaves 2 servers
+    <<: *web
+    environment: { ZONE: c }
+
+  writer:
+    pull_policy: never
+    image: lab14ha-web
+    command: ["python", "-u", "writer.py"]
+    restart: unless-stopped
+    volumes: ["./config:/config:ro"]
+    secrets: [app_db_password]
+    depends_on: [db-primary]
+
+  backup:                      # Task 4: pg_dump -Fc every 2 minutes, keep the last 5
+    image: postgres:17
+    user: "1000:1000"
+    restart: unless-stopped
+    entrypoint: ["bash", "/backup.sh"]
+    volumes:
+      - ./config:/config:ro
+      - ./backups:/backups
+      - ./db/backup.sh:/backup.sh:ro
+    secrets: [postgres_password]
+    depends_on:
+      db-primary: { condition: service_healthy }
+
+  db-primary:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      POSTGRES_DB: app
+    secrets: [postgres_password, app_db_password, replicator_password]
+    volumes:
+      - pgprimary:/var/lib/postgresql/data
+      - ./db/init-primary.sh:/docker-entrypoint-initdb.d/10-init.sh:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "app"]
+      interval: 2s
+      retries: 30
+
+  db-replica:
+    image: postgres:17
+    entrypoint: ["bash", "/replica-entrypoint.sh"]
+    environment:
+      PGDATA: /var/lib/postgresql/data
+    secrets: [postgres_password, replicator_password]
+    volumes:
+      - pgreplica:/var/lib/postgresql/data
+      - ./db/replica-entrypoint.sh:/replica-entrypoint.sh:ro
+    depends_on:
+      db-primary: { condition: service_healthy }
+
+secrets:
+  postgres_password:   { file: ./secrets/postgres_password.txt }
+  app_db_password:     { file: ./secrets/app_db_password.txt }
+  replicator_password: { file: ./secrets/replicator_password.txt }
+
+volumes:
+  pgprimary:
+  pgreplica:

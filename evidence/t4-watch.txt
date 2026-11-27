@@ -1,0 +1,5 @@
+18:01:33.523 OK   zone=c db=ok
+18:01:40.076 FAIL zone=c db=DOWN HTTP200 
+18:01:40.515 OK   zone=a db=ok
+
+SUMMARY ok=55 failed=2 first_failure=18:01:40.076 last_failure=18:01:40.295

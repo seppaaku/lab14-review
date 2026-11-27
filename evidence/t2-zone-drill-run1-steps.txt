@@ -1,0 +1,10 @@
+EXPECTED: 0 failed requests, 0 s (HAProxy retries + redispatch hide a killed server; health check marks it DOWN in ~2 s)
+17:39:55.081 docker compose kill web-a
+17:40:03.229 docker compose kill web-b
+17:40:11.388 only zone c left:
+zone=c host=af3b024a5147 db=ok notes=214 dbhost=db-primary checked 12:40:11
+zone=c host=af3b024a5147 db=ok notes=214 dbhost=db-primary checked 12:40:11
+zone=c host=af3b024a5147 db=ok notes=214 dbhost=db-primary checked 12:40:11
+zone=c host=af3b024a5147 db=ok notes=214 dbhost=db-primary checked 12:40:11
+web-c running
+17:40:19.514 docker compose start web-a web-b

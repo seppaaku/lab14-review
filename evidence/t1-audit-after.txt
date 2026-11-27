@@ -1,0 +1,9 @@
+PASS   db-primary publishes no port
+PASS   no PASSWORD= in any container's environment
+PASS   web-a does not run as root
+PASS   web-b does not run as root
+PASS   writer does not run as root
+PASS   nothing under secrets/ or .env is tracked by git
+PASS   .env and secrets/ never appear in git log --all
+PASS   no compose.override.yaml silently merged
+exit=0

@@ -1,0 +1,5 @@
+== rotate replicator ==
+== rotate postgres (superuser) ==
+== proof: old replication session replaced by one with the new password ==
+ replicator | streaming
+

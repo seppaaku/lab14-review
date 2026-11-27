@@ -1,0 +1,8 @@
+EXPECTED: 0 failed requests (connect timeout 200 ms + retry on another zone)
+17:40:53.813 docker compose kill web-a
+17:41:01.945 docker compose kill web-b
+17:41:10.087 only zone c left:
+zone=c host=af3b024a5147 db=ok notes=273 dbhost=db-primary checked 12:41:10
+zone=c host=af3b024a5147 db=ok notes=273 dbhost=db-primary checked 12:41:10
+zone=c host=af3b024a5147 db=ok notes=273 dbhost=db-primary checked 12:41:10
+17:41:18.128 docker compose start web-a web-b

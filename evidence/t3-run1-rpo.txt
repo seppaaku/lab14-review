@@ -1,0 +1,9 @@
+rows reported written by writer: 173
+rows present on new primary:     173
+RPO (written but missing):       0 
+writer failures: 5
+12:42:10 write FAILED: OperationalError: connection failed: connection to server at "172.20.0.2", port 5432 failed: Conne
+12:42:11 connected to db-primary
+--
+12:42:36 wrote id=26
+12:42:41 connected to db-replica

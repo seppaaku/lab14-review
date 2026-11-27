@@ -1,0 +1,10 @@
+EXPECTED: RPO <= 2 min of rows (dump interval), RTO ~1 min (restore of a small dump + rename)
+13:01:36.777 rows before DELETE: 649 (max id 649)
+13:01:36.779 UTC DELETE FROM notes;  rows now: 0
+13:01:39.032 newest dump: backups/app-20261127T130045Z.dump (restore point = its timestamp)
+13:01:39.680 restored into app_restored: 599 rows (max id 599)
+13:01:40.357 swapped: app -> app_broken, app_restored -> app
+13:01:40.373 users see the data again: zone=c host=ef69f94792b5 db=ok notes=599 dbhost=db-primary checked 13:01:40
+13:01:43.449 rows now in app: 602  max id: 602
+rows lost (before DELETE - in dump): 50
+rows written after the DELETE, stranded in app_broken: 
